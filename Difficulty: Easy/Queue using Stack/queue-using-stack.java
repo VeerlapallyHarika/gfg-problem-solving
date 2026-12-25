@@ -1,36 +1,33 @@
+import java.util.Stack;
 class myQueue {
-
-    // Initialize your data members
-    Stack<Integer> s1=new Stack<>();
-    Stack<Integer> s2=new Stack<>();
+    Stack<Integer> input = new Stack<>();
+    Stack<Integer> output = new Stack<>();
     void enqueue(int x) {
-        // Implement enqueue operation
-        s1.push(x);
+        input.push(x);
     }
-
     void dequeue() {
-        // Implement dequeue operation
-        if(s2.isEmpty()){
-            while(!s1.isEmpty()){
-                s2.push(s1.pop());
+        if(output.isEmpty()) {
+            while(!input.isEmpty()) {
+                output.push(input.pop());
             }
-         }
-         if(!s2.isEmpty())
-            s2.pop();
-    }
+        }
 
+        if(!output.isEmpty()) {
+            output.pop();
+        }
+    }
     int front() {
-        // Implement front operation
-        if(s2.isEmpty()){
-            while(!s1.isEmpty()){
-                s2.push(s1.pop());
+        if(output.isEmpty()) {
+            while(!input.isEmpty()) {
+                output.push(input.pop());
             }
-         }
-         return s2.isEmpty()?-1:s2.peek();
+        }
+        if(output.isEmpty()) {
+            return -1;
+        }
+        return output.peek();
     }
-
     int size() {
-        // Implement size operation
-       return s1.size() + s2.size();
+        return input.size() + output.size();
     }
 }
